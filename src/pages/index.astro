@@ -1,0 +1,205 @@
+---
+import '@fontsource-variable/inter';
+import '../style.css';
+import { projects } from '../projects';
+const services = [
+  ['Visual Design','Social media graphics, promotional campaigns, advertising and print materials.'],
+  ['Digital Content','Social media content planning, e-commerce graphics and website visuals informed by basic on-page SEO.'],
+  ['Motion & Video','Short-form editing, motion graphics and animated promotions.']
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Joshua Rexy is a graphic and motion designer based in Malang, Indonesia. Explore campaigns, social design, video and motion graphics."/>
+  <title>Joshua Rexy — Graphic & Motion Designer</title>
+  <link rel="icon" href="/mark.svg"/>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="wrap" id="top">
+    <a class="logo" href="#top"><img src="/mark.svg" alt=""/>Joshua</a>
+    <nav id="navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a></nav>
+    <a class="pill" href="#contact">Let’s talk <svg class="up"><use href="#arrow"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"></button>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="wrap hero">
+        <div class="copy">
+          <p class="hello">Hi, I’m Joshua Rexy</p>
+          <h1>Graphic &<br/>Motion Designer</h1>
+          <p class="summary">I create social graphics, digital ads and animated explainers for Pay2Home Singapore and other brands.</p>
+          <div class="actions"><a href="#work" class="pill">View my work <svg class="down"><use href="#arrow"/></svg></a>
+          <a class="underline" href="/Joshua-Rexy-CV.pdf" download>Download CV <svg class="down"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="photo">
+          <img src="/media/joshua-formal.webp" alt="Joshua" fetchpriority="high"/>
+          <svg class="star" viewBox="-50 -50 100 100" aria-hidden="true">{Array.from({length:6},(_,i)=><path d="M0 -50V50" transform={'rotate('+i*30+')'} stroke="currentColor" stroke-width="10"/>)}</svg>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="work">
+      <div class="heading">
+        <h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter work">
+          {['All','Commercial','Personal','Motion'].map((type,i)=><button aria-pressed={i===0} data-type={type}>{type}</button>)}
+        </div>
+      </div>
+      <div id="work-list">
+        {['Commercial','Personal','Motion'].map(type=>
+        <div class="grid" data-row={type}>
+        {projects.filter(project=>project.type===type).map((project,i)=>
+          <button class="project" data-index={projects.indexOf(project)} hidden={i>=3} data-video={project.video} data-group={project.type} aria-haspopup="dialog">
+            <span class="cover" style={{backgroundColor:project.color}}>
+              {project.video !== undefined ? <><img class="poster" loading="lazy" src={'/media/v'+project.video+'.jpg'} alt=""/><span class="play" aria-hidden="true">▶</span></> :
+              [1,0,2].map(n=><img loading={type==='Commercial'?'eager':'lazy'} src={'/media/'+project.images[n]+'.webp'} alt=""/>)}
+            </span>
+            <span class="caption"><span>{project.name}&nbsp;<svg class="up" aria-hidden="true"><use href="#arrow"/></svg></span><span class="tag">{type}</span></span>
+            <span class="category">{project.category}</span>
+          </button>
+        )}
+        </div>)}
+      </div>
+      <button class="pill expand" aria-controls="work-list" aria-expanded="false">Show all</button>
+    </section>
+    <section class="wrap section split" id="about">
+      <h2>About me</h2>
+      <div>
+        <p>I’m a graphic and motion designer based in Malang, Indonesia. Since March 2021, I’ve worked with Pay2Home Singapore’s marketing team on campaigns for Pay2Home and Wandr-e.</p>
+        <p>I speak Indonesian natively and use English at work. I’m available for remote projects worldwide.</p>
+        <a class="underline" href="/Joshua-Portfolio.pdf" download>Download portfolio (PDF) <svg class="down"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap section split" id="experience">
+      <h2>Experience</h2>
+      <div>
+        <article><small>March 2021 – Present</small><h3>Pay2Home Singapore</h3>
+          <strong>Graphic Designer</strong>
+          <p>I work with the marketing team to define the audience and message for each campaign. I adapt designs across social posts, banners and promotions, using relevant keywords and keeping the brand consistent across platforms.</p>
+        </article>
+        <article><small>2019 – 2020</small><h3>HD’R Comic Cafe</h3>
+          <strong>Graphic Designer Intern</strong>
+          <p>I designed board game artwork and helped develop branding and in-store promotions for the café.</p>
+        </article>
+        <article><small>September – December 2019</small><h3>Dakooffice</h3>
+          <strong>Graphic Designer Intern</strong>
+          <p>I designed Instagram carousels for ads and promotions, using typography and layout to carry a story across slides.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section split">
+      <h2>Education</h2>
+      <article><small>2016 – 2020</small><h3>STIKI Malang</h3><p>Bachelor of Design · GPA 3.81</p></article>
+    </section>
+    <section class="wrap section split" id="services">
+      <h2>Services</h2>
+      <div>{services.map(([name,description])=><article><h3>{name}</h3><p>{description}</p></article>)}
+        <article><h3>Tools</h3><p>Adobe Photoshop, Illustrator, After Effects and Premiere Pro, plus Figma, Canva and CapCut.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <h2>Have a project in mind?</h2>
+    <div class="links"><a href="mailto:josh.rexy19@gmail.com">josh.rexy19@gmail.com ↗</a><a href="https://wa.me/6283834563589">WhatsApp ↗</a></div>
+    <div class="end"><span>© Joshua Rexy {new Date().getFullYear()}</span><a href="#top">Back to top ↑</a></div>
+  </div></footer>
+  <dialog aria-labelledby="title">
+    <div class="bar"><h2 id="title"></h2><button aria-label="Close" class="close">×</button></div>
+    <div class="viewer"></div>
+    <div class="art-title" aria-live="polite"></div>
+    <div class="controls"><button aria-label="Previous"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><span aria-live="polite"></span><button aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
+    <p></p>
+  </dialog>
+</body>
+</html>
+<script>
+  import {projects, artworkTitles} from '../projects';
+  const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+  document.addEventListener('click', e=>{
+    menu.setAttribute('aria-expanded',String(e.target===menu && menu.getAttribute('aria-expanded')==='false'));
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+      menu.setAttribute('aria-expanded','false');
+      menu.focus();
+    }
+  });
+  const cards = document.querySelectorAll<HTMLButtonElement>('.project');
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const expand = document.querySelector<HTMLButtonElement>('.expand')!;
+  const rows = document.querySelectorAll<HTMLElement>('[data-row]');
+  function updateWork(type:string, expanded:boolean){
+    let extra=false;
+    rows.forEach(row=>{
+      row.hidden=type!=='All' && type!==row.dataset.row;
+      const items=row.querySelectorAll<HTMLButtonElement>('.project');
+      if(!row.hidden && items.length>3) extra=true;
+      items.forEach((item,i)=>item.hidden=!expanded && i>=3);
+      row.classList.toggle('expanded', expanded);
+    });
+    expand.hidden=!extra;
+    expand.setAttribute('aria-expanded',String(expanded));
+    expand.textContent=expanded?'Show less':'Show all';
+  }
+  let selected='All';
+  filters.forEach(btn=>btn.onclick=()=>{
+    selected=btn.dataset.type!;
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    updateWork(selected, false);
+    rows.forEach(row=>row.scrollLeft=0);
+  });
+  expand.onclick=()=>{
+    const opening=expand.getAttribute('aria-expanded')==='false';
+    const top=expand.getBoundingClientRect().top;
+    updateWork(selected,opening);
+    if(!opening) window.scrollBy({top:expand.getBoundingClientRect().top-top,behavior:'instant'});
+  };
+  const modal = document.querySelector('dialog')!;
+  const viewer = modal.querySelector('.viewer')!;
+  let current=projects[0], index=0;
+  function show(step:number){
+    const items=current.video===undefined ? current.images : [current.video];
+    modal.classList.toggle('motion',current.video!==undefined);
+    index=(index+step+items.length)%items.length;
+    const id=items[index];
+    if(current.video!==undefined){
+      const media=document.createElement('video');
+      media.controls=true;
+      media.playsInline=true;
+      media.poster='/media/v'+id+'.jpg';
+      media.src='/media/v'+id+'.mp4';
+      viewer.replaceChildren(media);
+      media.play().catch(()=>{});
+    }else{
+      const img=new Image();
+      img.src='/media/'+id+'.webp';
+      img.alt=current.name+' — '+artworkTitles[id];
+      modal.querySelector('.art-title')!.textContent=artworkTitles[id];
+      viewer.replaceChildren(img);
+    }
+    modal.querySelector('.controls span')!.textContent=(index+1)+' / '+items.length;
+  }
+  cards.forEach(card=>card.onclick=()=>{
+    current=projects[Number(card.dataset.index)];
+    index=0;
+    modal.querySelector('h2')!.textContent=current.name;
+    modal.querySelector('p')!.textContent=current.description;
+    show(0);
+    modal.showModal();
+    modal.scrollTop=0;
+  });
+  modal.querySelectorAll<HTMLButtonElement>('.controls button').forEach((button,i)=>button.onclick=()=>show(i?1:-1));
+  modal.querySelector<HTMLButtonElement>('.close')!.onclick=()=>modal.close();
+  modal.onclose=()=>viewer.replaceChildren();
+  modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover')) modal.close()};
+  modal.onkeydown=e=>{
+    if(current.video!==undefined)return;
+    if(e.key==='ArrowLeft')show(-1);
+    if(e.key==='ArrowRight')show(1);
+  };
+</script>
